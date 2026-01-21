@@ -1,0 +1,48 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "61af70dfb8de3bdb1b02aecee2292659"
+name = "UCP Connect"
+application_url = "https://example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2026-04"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products"
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]
+
+[billing]
+# Configure your app's billing plans here.
+# For more information, visit: https://shopify.dev/docs/apps/billing/recurring-billing
+
+[billing.standard]
+amount = 19.99
+currency_code = "USD"
+interval = "EVERY_30_DAYS"
+
+[billing.pro]
+amount = 49.99
+currency_code = "USD"
+interval = "EVERY_30_DAYS"
+
+[billing.usage_sync]
+amount = 0.05
+currency_code = "USD"
+interval = "USAGE"
+usage_terms = "$0.05 per order synced"
